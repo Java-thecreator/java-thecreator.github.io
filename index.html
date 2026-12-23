@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="arkoh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>John Arkoh Junior | Computer Science student</title>
+  <meta name="description" content="Portfolio of John Arkoh Junior, a second-year Computer Science student at KNUST in Ghana, learning Python, networking and cybersecurity through real projects.">
+  <meta name="theme-color" content="#101014">
+
+  <!-- SOCIAL SHARING: what appears when the link is shared.
+       If your site address is different, change it in the three lines marked (address). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="John Arkoh Junior | Computer Science student">
+  <meta property="og:description" content="Building my foundation in Computer Science, one project at a time.">
+  <meta property="og:url" content="https://java-thecreator.github.io/"><!-- (address) -->
+  <meta property="og:image" content="https://java-thecreator.github.io/assets/images/profile.jpg"><!-- (address) -->
+  <meta property="og:image:alt" content="John Arkoh Junior smiling with his arms folded in front of a leafy wall">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://java-thecreator.github.io/"><!-- (address) -->
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@400;500;600;700&display=swap">
+
+  <!-- daisyUI supplies the ready-made pieces (btn, card, badge, navbar, menu...).
+       style.css comes second so my own styles win. Do not edit daisyui.css. -->
+  <link rel="stylesheet" href="css/vendor/daisyui.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="skip-link btn btn-primary" href="#main">Skip to main content</a>
+
+  <!-- ===== HEADER AND NAVIGATION (daisyUI: navbar, avatar, menu, btn) ===== -->
+  <header class="site-header">
+    <div class="navbar">
+      <a class="site-name" href="#home">
+        <span class="avatar"><span class="avatar-frame"><img src="assets/images/profile.jpg" alt="" width="40" height="53"></span></span>
+        John Arkoh Junior
+      </a>
+
+      <!-- This button only appears on small screens. js/script.js makes it work. -->
+      <button class="menu-button btn btn-outline btn-primary" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul class="menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#learning">Learning</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== HOME ===== -->
+    <section id="home" class="home">
+      <div class="container home-inner">
+        <div class="home-text">
+          <h1><span class="greeting">Hello, I'm</span> <span class="name">John Arkoh Junior</span></h1>
+          <p class="headline">Building my foundation in Computer Science, one project at a time.</p>
+          <p class="intro">I am a second-year Computer Science student at KNUST in Ghana and an aspiring cybersecurity analyst. I learn by building, and this site shows the work so far.</p>
+          <div class="button-row">
+            <a class="btn btn-primary btn-lg" href="#projects">View My Projects</a>
+            <a class="btn btn-outline btn-lg" href="#contact">Get in Touch</a>
+          </div>
+          <ul class="home-links">
+            <li><a class="link" href="https://github.com/Java-thecreator">GitHub</a></li>
+            <li><a class="link" href="https://www.linkedin.com/in/john-arkoh-junior">LinkedIn</a></li>
+          </ul>
+        </div>
+
+        <!-- PHOTO: to change it, replace assets/images/profile.jpg and update the alt text. -->
+        <div class="photo">
+          <img src="assets/images/profile.jpg" width="960" height="1280"
+               alt="John Arkoh Junior smiling with his arms folded, wearing a pink patterned shirt, in front of a leafy green wall">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT (daisyUI: badge) ===== -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">About me</h2>
+        <div class="about">
+          <p class="lead">I want to understand how systems, networks and applications work, find their security weaknesses, and build practical solutions.</p>
+          <div>
+            <p>I am in my second year of Computer Science at Kwame Nkrumah University of Science and Technology (KNUST). I am still a learner, and I would rather show that honestly than overstate it. Each project here says what it does and whether it is finished.</p>
+            <h3>What I am interested in</h3>
+            <ul class="interests">
+              <li class="badge badge-outline badge-secondary">Python</li>
+              <li class="badge badge-outline badge-secondary">Automation</li>
+              <li class="badge badge-outline badge-secondary">Networking</li>
+              <li class="badge badge-outline badge-secondary">Information security</li>
+              <li class="badge badge-outline badge-secondary">Blue-team skills</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS =====
+         To add a skill, copy one <li class="tile"> block and put its icon in assets/icons.
+         The <span> is the honest level; leave it out if there is nothing to add. -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skill-group">
+          <h3>Programming</h3>
+          <ul class="tiles">
+            <li class="tile">
+              <img src="assets/icons/python.svg" alt="" width="40" height="40">
+              <strong>Python</strong>
+              <span>Beginner, actively building</span>
+            </li>
+            <li class="tile">
+              <img src="assets/icons/cplusplus.svg" alt="" width="40" height="40">
+              <strong>C++</strong>
+              <span>Foundational</span>
+            </li>
+            <li class="tile">
+              <img src="assets/icons/html5.svg" alt="" width="40" height="40">
+              <strong>HTML</strong>
+              <span>Basic</span>
+            </li>
+            <li class="tile">
+              <img src="assets/icons/css.svg" alt="" width="40" height="40">
+              <strong>CSS</strong>
+              <span>Basic</span>
+            </li>
+            <li class="tile">
+              <img src="assets/icons/javascript.svg" alt="" width="40" height="40">
+              <strong>JavaScript</strong>
+              <span>Basic</span>
+            </li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Tools</h3>
+          <ul class="tiles">
+            <li class="tile">
+              <img src="assets/icons/git.svg" alt="" width="40" height="40">
+              <strong>Git</strong>
+              <span>Basic</span>
+            </li>
+            <li class="tile">
+              <img src="assets/icons/github.svg" alt="" width="40" height="40">
+              <strong>GitHub</strong>
+              <span>Basic</span>
+            </li>
+            <li class="tile">
+              <img src="assets/icons/code.svg" alt="" width="40" height="40">
+              <strong>VS Code</strong>
+            </li>
+            <li class="tile">
+              <img src="assets/icons/linux.svg" alt="" width="40" height="40">
+              <strong>Linux environments</strong>
+            </li>
+            <li class="tile">
+              <img src="assets/icons/supabase.svg" alt="" width="40" height="40">
+              <strong>Supabase</strong>
+              <span>Used in one web app</span>
+            </li>
+            <li class="tile">
+              <img src="assets/icons/vercel.svg" alt="" width="40" height="40">
+              <strong>Vercel</strong>
+              <span>Used for one deployment</span>
+            </li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Security and networking</h3>
+          <ul class="tiles">
+            <li class="tile">
+              <img src="assets/icons/shield.svg" alt="" width="40" height="40">
+              <strong>Cybersecurity fundamentals</strong>
+              <span>Developing</span>
+            </li>
+            <li class="tile">
+              <img src="assets/icons/key.svg" alt="" width="40" height="40">
+              <strong>Password security concepts</strong>
+            </li>
+            <li class="tile">
+              <img src="assets/icons/network.svg" alt="" width="40" height="40">
+              <strong>Basic networking</strong>
+            </li>
+            <li class="tile">
+              <img src="assets/icons/chef-hat.svg" alt="" width="40" height="40">
+              <strong>CyberChef</strong>
+              <span>Introductory module</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS (daisyUI: card, badge, mockup-code, mockup-browser) =====
+         Each project is one <article>. Status badges:
+         finished = "badge badge-success", in progress = "badge badge-warning". -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+
+        <!-- PROJECT 1: Password Security Auditor (featured) -->
+        <article class="card project project-featured">
+          <div class="card-body">
+            <div class="project-meta">
+              <span class="badge badge-success">Completed, V1.0</span>
+              <span>Cybersecurity / Python</span>
+            </div>
+            <h3>Password Security Auditor</h3>
+            <p class="project-summary">A beginner-friendly command-line tool that checks basic password characteristics and recommends improvements.</p>
+
+            <h4>What it does</h4>
+            <!-- When the hidden-input version is on GitHub, add:
+                 <li>Hides the password while you type, using getpass</li> -->
+            <ul class="feature-list">
+              <li>Checks length and counts uppercase, lowercase, digits and special characters</li>
+              <li>Compares the password with a small list of common ones</li>
+              <li>Gives a rule-based score, a rating and recommendations</li>
+            </ul>
+
+            <h4>What I learned</h4>
+            <p>Conditionals, loops, string methods, Booleans, lists, functions and introductory password security.</p>
+
+            <h4>Limits</h4>
+            <p>This is an educational tool. It does not check breach databases, calculate entropy or guarantee that a password is secure.</p>
+
+            <h4>Technologies</h4>
+            <p>Python standard library</p>
+
+            <div class="card-actions">
+              <a class="btn btn-primary" href="https://github.com/Java-thecreator/password-security-auditor">View the code<span class="visually-hidden"> for Password Security Auditor on GitHub</span></a>
+            </div>
+          </div>
+
+          <!-- Real output from the tool, for a made-up password. -->
+          <figure class="terminal">
+            <div class="mockup-code" tabindex="0" role="group" aria-label="Example output from the tool">
+              <pre data-prefix="$"><code>python main.py</code></pre>
+              <pre class="report-title"><code>ANALYSIS</code></pre>
+              <pre><code>Uppercase characters: 1</code></pre>
+              <pre><code>Lowercase characters: 6</code></pre>
+              <pre><code>Digits characters: 4</code></pre>
+              <pre><code>special characters: 0</code></pre>
+              <pre class="report-title"><code>========== SECURITY REPORT ==========</code></pre>
+              <pre><code>Password length: 11</code></pre>
+              <pre class="report-key"><code>Security score: 50 / 90</code></pre>
+              <pre class="report-key"><code>Password rating: MODERATE</code></pre>
+              <pre class="report-title"><code>========== RECOMMENDATIONS ==========</code></pre>
+              <pre><code>[!]  Consider using 12 or more characters.</code></pre>
+              <pre><code>[!]  Consider including special characters.</code></pre>
+            </div>
+            <figcaption>Part of the tool's real output for a sample password, &ldquo;Sunrise2026&rdquo;.</figcaption>
+          </figure>
+        </article>
+
+        <div class="project-pair">
+          <!-- PROJECT 2: A Year With Me -->
+          <article class="card project">
+            <!-- TO SHOW A SCREENSHOT: save it as assets/images/year.png, then replace the
+                 <p class="year-mark"> line with <img src="assets/images/year.png" alt="Describe it"> -->
+            <div class="mockup-browser" aria-hidden="true">
+              <div class="mockup-browser-toolbar"><div class="input">a-year-with-me.vercel.app</div></div>
+              <p class="year-mark">2026</p>
+            </div>
+            <div class="card-body">
+              <div class="project-meta">
+                <span class="badge badge-success">Completed, live</span>
+                <span>Web development</span>
+              </div>
+              <h3>A Year With Me (2026)</h3>
+              <p class="project-summary">A website where friends answer questions to share feedback and reflections about our friendship. Each friend chooses whether their name is visible.</p>
+              <h4>Technologies</h4>
+              <p>HTML, CSS, JavaScript, Supabase and Vercel</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="https://a-year-with-me.vercel.app">Visit the live site<span class="visually-hidden"> of A Year With Me</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: Python Network Analyzer (in progress) -->
+          <article class="card project is-unfinished">
+            <div class="card-body">
+              <div class="project-meta">
+                <span class="badge badge-warning">In progress</span>
+                <span>Networking / Python</span>
+              </div>
+              <h3>Python Network Analyzer</h3>
+              <p class="project-summary">I am exploring network analysis in Python to understand diagnostics, IP addresses, DNS, connectivity and TCP ports.</p>
+              <h4>Exploring now</h4>
+              <p>Python sockets, networking fundamentals, and Linux and Windows networking tools</p>
+              <h4>Planned, not built yet</h4>
+              <ul class="planned">
+                <li>Domain-to-IP lookup</li>
+                <li>Hostname information</li>
+                <li>DNS resolution</li>
+                <li>Connectivity testing</li>
+                <li>Response-time measurement</li>
+                <li>TCP port checks, only on systems I am authorised to assess</li>
+              </ul>
+              <p class="no-link">Repository coming soon</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LEARNING ===== -->
+    <section id="learning" class="section">
+      <div class="container">
+        <h2 class="section-title">Learning, labs and exploration</h2>
+        <ul class="labs">
+          <li class="lab">
+            <img src="assets/icons/chef-hat.svg" alt="" width="40" height="40">
+            <div>
+              <h3>CyberChef, Module 1</h3>
+              <p>An introductory hands-on activity. It is not a certification.</p>
+            </div>
+            <span class="badge badge-success">Completed</span>
+          </li>
+
+          <!-- TO ADD A LAB OR WRITE-UP: copy the block below, paste it under this
+               comment, and fill it in. Remove the link if there is no write-up.
+
+          <li class="lab">
+            <img src="assets/icons/shield.svg" alt="" width="40" height="40">
+            <div>
+              <h3>Lab name</h3>
+              <p>What you did, in a sentence. <a class="link" href="https://...">Read the write-up</a></p>
+            </div>
+            <span class="badge badge-success">Completed</span>
+          </li>
+          -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section contact">
+      <div class="container">
+        <h2 class="section-title">Get in touch</h2>
+        <p class="lead">I am open to internships, learning opportunities, collaboration and connecting with other students.</p>
+        <a class="email" href="mailto:narutojohn43@gmail.com">narutojohn43@gmail.com</a>
+        <div class="button-row">
+          <a class="btn btn-primary btn-lg" href="https://www.linkedin.com/in/john-arkoh-junior">Connect on LinkedIn</a>
+          <a class="btn btn-outline btn-lg" href="https://github.com/Java-thecreator">See my GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">John Arkoh Junior</p>
+        <p>Computer Science student</p>
+      </div>
+      <p>Still learning, still building.</p>
+      <ul>
+        <li><a class="link" href="https://github.com/Java-thecreator">GitHub</a></li>
+        <li><a class="link" href="https://www.linkedin.com/in/john-arkoh-junior">LinkedIn</a></li>
+      </ul>
+      <!-- js/script.js keeps this year up to date. -->
+      <p>&copy; <span id="year">2026</span></p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

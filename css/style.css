@@ -1,0 +1,521 @@
+/* ==========================================================
+   My own styles. daisyUI (css/vendor/daisyui.css) draws the
+   buttons, cards, badges and mock-up windows; this file sets
+   the colours and lays out the page.
+
+   1. Theme (colours: change these first)
+   2. Base styles
+   3. Shared pieces
+   4. Header and menu
+   5. Home
+   6. About and skills
+   7. Projects
+   8. Learning, contact and footer
+   9. Tablet layout   (640px and wider)
+   10. Desktop layout (1000px and wider)
+   11. Reduced motion
+   ========================================================== */
+
+/* ---------- 1. Theme ---------- */
+/* A custom daisyUI theme. index.html turns it on with data-theme="arkoh".
+   "-content" colours are the text placed on top of that colour. */
+[data-theme="arkoh"] {
+  color-scheme: dark;
+  --color-base-100: #101014;       /* page background */
+  --color-base-200: #18181e;       /* cards */
+  --color-base-300: #24242c;
+  --color-base-content: #f5f2ea;   /* main text */
+  --color-primary: #f6b73c;        /* gold: buttons and headings */
+  --color-primary-content: #1d1405;
+  --color-secondary: #7cc4e8;      /* sky blue: second accent */
+  --color-secondary-content: #06202e;
+  --color-accent: #7cc4e8;
+  --color-accent-content: #06202e;
+  --color-neutral: #0a0a0d;
+  --color-neutral-content: #dedbd2;
+  --color-success: #6fd6a2;        /* "Completed" badge */
+  --color-success-content: #06281a;
+  --color-warning: #ffa06b;        /* "In progress" badge */
+  --color-warning-content: #331302;
+  --radius-selector: 2rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+
+  /* My extra settings */
+  --muted: #b5b1a8;
+  --gold-line: rgb(246 183 60 / 0.45);
+  --line: #34343e;
+  --mono: "JetBrains Mono", Consolas, monospace;
+}
+
+/* ---------- 2. Base styles ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem; /* keeps sections clear of the floating menu */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, p, ul, pre, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+a:not(.btn) { color: inherit; }
+button { font: inherit; }
+
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h4 { font-size: 0.9375rem; font-weight: 600; }
+
+:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+/* ---------- 3. Shared pieces ---------- */
+.container {
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.section { padding-block: 3.5rem; }
+
+/* A gold heading with a line running to the edge. */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+  color: var(--color-primary);
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.625rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.section-title::after {
+  content: "";
+  flex: 1;
+  min-width: 2rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-primary), transparent);
+}
+
+.lead {
+  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.btn { font-weight: 600; text-decoration: none; }
+.link { display: inline-block; padding-block: 0.375rem; text-underline-offset: 0.3em; }
+a.link:not(.btn):hover { color: var(--color-primary); }
+
+.button-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.badge { height: auto; padding: 0.3rem 0.875rem; font-size: 0.875rem; font-weight: 600; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link { position: fixed; top: 0.5rem; left: 0.5rem; z-index: 20; }
+.skip-link:not(:focus) { transform: translateY(-300%); }
+
+/* ---------- 4. Header and menu ---------- */
+.site-header {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 10;
+  width: min(100% - 1.5rem, 72rem);
+  margin: 0.75rem auto 0;
+}
+
+.navbar {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  min-height: 3.75rem;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 2rem;
+  background: rgb(28 25 21 / 0.96);
+}
+
+.site-name {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 2rem;
+  font-size: clamp(0.8125rem, 3.6vw, 0.9375rem);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.avatar-frame {
+  width: 2.75rem;
+  height: 2.75rem;
+  overflow: hidden;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+}
+
+/* Zooms the same photo in on my face. */
+.avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  transform: scale(2.6);
+  transform-origin: 37% 17%;
+}
+
+/* The button stays hidden unless JavaScript is running, so the
+   links are always reachable. script.js adds the "js" class. */
+.menu-button { display: none; }
+.js .menu-button { display: inline-flex; height: 2.75rem; border-radius: 2rem; }
+
+.site-nav { width: 100%; }
+.js .site-nav { display: none; }
+
+.js .site-nav.is-open {
+  display: block;
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+  padding: 0.5rem;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-box);
+  background: var(--color-base-200);
+}
+
+.site-nav .menu { width: 100%; padding: 0; }
+
+.site-nav a {
+  padding: 0.75rem 1rem;
+  border-radius: 2rem;
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.site-nav .menu a[aria-current] { color: var(--color-primary); }
+
+/* ---------- 5. Home ---------- */
+/* The warm glow starts behind the floating menu. */
+.home {
+  margin-top: -5.25rem;
+  padding: 8rem 0 3.5rem;
+  background:
+    radial-gradient(60rem 42rem at 85% 30%, rgb(190 110 30 / 0.34), transparent 70%),
+    radial-gradient(32rem 20rem at 0% 60%, rgb(60 120 160 / 0.16), transparent 70%);
+}
+
+.home-inner { display: grid; gap: 3rem; }
+
+.greeting {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-family: var(--mono);
+  font-size: clamp(1.125rem, 1rem + 0.8vw, 1.625rem);
+  font-weight: 500;
+}
+
+.name {
+  display: block;
+  padding-bottom: 0.08em;
+  background: linear-gradient(95deg, var(--color-primary) 20%, #f3d9a0 55%, var(--color-secondary));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: clamp(2.875rem, 1.5rem + 5.6vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.headline {
+  max-width: 22em;
+  margin-top: 1.25rem;
+  font-size: clamp(1.25rem, 1.05rem + 1vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.intro { max-width: 36em; margin-top: 1.25rem; color: var(--muted); }
+.home .button-row { margin-top: 2rem; }
+.home-links { display: flex; gap: 1.75rem; margin-top: 1.25rem; }
+
+/* The photo, with an offset gold outline behind it. */
+.photo { position: relative; max-width: 26rem; margin-right: 1rem; }
+
+.photo::before {
+  content: "";
+  position: absolute;
+  inset: 1rem -1rem -1rem 1rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 2rem;
+}
+
+.photo img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 15%;
+  border-radius: 2rem;
+}
+
+/* ---------- 6. About and skills ---------- */
+.about { display: grid; gap: 1.75rem; }
+.about p:not(.lead) { color: var(--muted); }
+.about h3 { margin: 1.75rem 0 0.875rem; font-size: 1.0625rem; font-weight: 600; }
+.interests { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+
+.skill-group + .skill-group { margin-top: 2.5rem; }
+.skill-group h3 { margin-bottom: 1rem; font-size: 1.1875rem; font-weight: 600; }
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.tile {
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-box);
+  background: var(--color-base-200);
+  line-height: 1.35;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.tile:hover { border-color: var(--color-primary); background: #211d17; }
+.tile img { width: 2.5rem; height: 2.5rem; margin-bottom: 1rem; }
+.tile strong { display: block; font-size: 0.9375rem; font-weight: 600; }
+.tile span { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.875rem; }
+
+/* ---------- 7. Projects ---------- */
+.project {
+  overflow: hidden;
+  border: 1px solid var(--gold-line);
+  background: linear-gradient(150deg, #231d14, var(--color-base-200) 45%);
+  transition: border-color 0.2s;
+}
+
+.project:hover { border-color: var(--color-primary); }
+.project .card-body { gap: 0; min-width: 0; padding: 1.5rem; font-size: 1rem; }
+.project .card-body p { flex-grow: 0; }
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.project h3 {
+  margin-top: 1.25rem;
+  font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.project-summary { margin-top: 0.75rem; font-size: 1.0625rem; }
+.project h4 { margin-top: 1.375rem; color: var(--color-secondary); }
+.project h4 + p, .feature-list, .planned { margin-top: 0.25rem; color: var(--muted); }
+.project .card-actions { margin-top: 1.75rem; }
+
+.feature-list li, .planned li { display: flex; gap: 0.75rem; padding-block: 0.25rem; }
+
+.feature-list li::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.6rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+/* An empty box: not done yet. */
+.planned li::before {
+  content: "";
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.35rem;
+  border: 1.5px solid var(--color-warning);
+  border-radius: 4px;
+}
+
+.terminal {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.terminal .mockup-code {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.9;
+}
+
+.terminal pre { padding-right: 1rem; }
+.terminal pre, .terminal code { font-family: var(--mono); }
+.report-title { margin-top: 0.75rem; color: var(--color-secondary); }
+.report-key { color: var(--color-primary); }
+.terminal figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.875rem; }
+
+.project-pair { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+
+.mockup-browser {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--color-neutral);
+}
+
+.mockup-browser .input { color: var(--muted); font-size: 0.8125rem; }
+
+.year-mark {
+  padding: 1.5rem 1rem 2rem;
+  background: radial-gradient(closest-side, rgb(124 196 232 / 0.22), transparent);
+  color: var(--color-secondary);
+  font-size: clamp(5rem, 3.5rem + 7vw, 8.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  text-align: center;
+}
+
+/* A dashed outline because it is not finished. */
+.is-unfinished { border: 2px dashed rgb(255 160 107 / 0.55); }
+.is-unfinished:hover { border-color: var(--color-warning); }
+
+.no-link { margin-top: 1.5rem; font-weight: 600; }
+
+/* ---------- 8. Learning, contact and footer ---------- */
+.labs { display: grid; gap: 1rem; }
+
+.lab {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: 1.5rem;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius-box);
+  background: var(--color-base-200);
+}
+
+.lab h3 { font-size: 1.25rem; font-weight: 600; }
+.lab p { margin-top: 0.375rem; color: var(--muted); }
+
+.contact {
+  padding-bottom: 5rem;
+  background: radial-gradient(50rem 26rem at 15% 100%, rgb(190 110 30 / 0.28), transparent 70%);
+}
+
+.contact .lead { max-width: 32em; }
+
+.contact .email {
+  display: inline-block;
+  margin-block: 1.75rem 2rem;
+  color: var(--color-primary);
+  font-size: clamp(1.25rem, 0.6rem + 3vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9375rem; }
+.footer-inner { display: grid; gap: 1rem; padding-block: 2rem; }
+.footer-name { color: var(--color-base-content); font-weight: 600; }
+.footer-inner ul { display: flex; gap: 1.5rem; }
+
+/* ---------- 9. Tablet layout ---------- */
+@media (min-width: 640px) {
+  .container { padding-inline: 2rem; }
+  .section { padding-block: 4.5rem; }
+  .tiles { grid-template-columns: repeat(3, 1fr); }
+  .project .card-body { padding: 2.25rem; }
+  .terminal { padding: 0 2.25rem 2.25rem; }
+  .terminal .mockup-code { font-size: 0.875rem; }
+
+  .home-inner { grid-template-columns: 1.3fr 1fr; align-items: center; }
+
+  .lab { grid-template-columns: auto 1fr auto; align-items: center; column-gap: 1.5rem; }
+}
+
+/* ---------- 10. Desktop layout ---------- */
+@media (min-width: 1000px) {
+  .section { padding-block: 5.5rem; }
+  .navbar { padding-inline: 0.5rem 1rem; }
+
+  /* The menu becomes a row and the button is no longer needed. */
+  .js .menu-button { display: none; }
+
+  .site-nav,
+  .js .site-nav,
+  .js .site-nav.is-open {
+    display: block;
+    position: static;
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .site-nav .menu { flex-direction: row; }
+  .site-nav a { padding: 0.5rem 0.875rem; }
+
+  .home { padding-block: 9rem 5rem; }
+  .home-inner { grid-template-columns: 1.6fr 1fr; gap: 4rem; }
+  .about { grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .tiles { grid-template-columns: repeat(6, 1fr); }
+
+  .project-featured { display: grid; grid-template-columns: 1fr 1fr; }
+  .project .card-body { padding: 3rem; }
+  .terminal { padding: 3rem 3rem 3rem 0; }
+  .project-pair { grid-template-columns: 1fr 1fr; }
+
+  .footer-inner { grid-template-columns: 1fr auto auto auto; gap: 2.5rem; align-items: center; }
+}
+
+/* ---------- 11. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
