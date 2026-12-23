@@ -11,6 +11,7 @@ My personal portfolio, built with HTML, CSS, vanilla JavaScript and [daisyUI](ht
 | `css/vendor/daisyui.css` | daisyUI 5: buttons, cards, badges, menu. Do not edit it |
 | `js/script.js` | Phone menu, current-section highlight, footer year |
 | `assets/images/profile.jpg` | Hero photo |
+| `assets/images/a-year-with-me.jpg` | Screenshot on the A Year With Me card |
 | `assets/images/favicon.svg` | Browser tab icon |
 | `assets/icons/` | Skill logos and icons |
 

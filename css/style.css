@@ -409,16 +409,7 @@ a.link:not(.btn):hover { color: var(--color-primary); }
 
 .mockup-browser .input { color: var(--muted); font-size: 0.8125rem; }
 
-.year-mark {
-  padding: 1.5rem 1rem 2rem;
-  background: radial-gradient(closest-side, rgb(124 196 232 / 0.22), transparent);
-  color: var(--color-secondary);
-  font-size: clamp(5rem, 3.5rem + 7vw, 8.5rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.06em;
-  text-align: center;
-}
+.mockup-browser img { width: 100%; height: auto; }
 
 /* A dashed outline because it is not finished. */
 .is-unfinished { border: 2px dashed rgb(255 160 107 / 0.55); }
